@@ -56,13 +56,20 @@ repos:
     hooks:
       - id: library-shape
         name: Library, rules and manifest
-        entry: uv run --isolated --managed-python --no-project --python 3.15 python -I -B scripts/check-library.py
+        entry: uv run --isolated --no-project --python 3.15 python -I -B scripts/check-library.py
+        env: &managed-python
+          UV_MANAGED_PYTHON: "0"
+          UV_NO_MANAGED_PYTHON: "0"
+          UV_PYTHON_PREFERENCE: only-managed
+          VIRTUAL_ENV: ""
+          CONDA_PREFIX: ""
         language: system
         pass_filenames: false
         always_run: true
       - id: agent-rules-tests
         name: check-library and sync tests
-        entry: uv run --isolated --managed-python --no-project --python 3.15 python -I -B -m unittest discover -s tests
+        entry: uv run --isolated --no-project --python 3.15 python -I -B -m unittest discover -s tests
+        env: *managed-python
         language: system
         pass_filenames: false
         files: ^(scripts|tests|\.agents/skills/coding-guidelines-builder)/
