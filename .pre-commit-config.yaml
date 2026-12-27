@@ -48,7 +48,7 @@ repos:
       - id: zizmor
 
   - repo: https://github.com/edbfi/edbfi-ci
-    rev: d07ccc13141d4aee4fa28546f4328f4e48d5363b  # frozen: v0.1.0
+    rev: 92cafe1bbed1ae6dccb70188c33a0dfa5d776b1c  # frozen: v0.2.0
     hooks:
       - id: privileged-jobs
 
@@ -56,13 +56,13 @@ repos:
     hooks:
       - id: library-shape
         name: Library, rules and manifest
-        entry: uv run --managed-python --no-project --python 3.15 python -I -B scripts/check-library.py
+        entry: uv run --isolated --managed-python --no-project --python 3.15 python -I -B scripts/check-library.py
         language: system
         pass_filenames: false
         always_run: true
       - id: agent-rules-tests
         name: check-library and sync tests
-        entry: uv run --managed-python --no-project --python 3.15 python -I -B -m unittest discover -s tests
+        entry: uv run --isolated --managed-python --no-project --python 3.15 python -I -B -m unittest discover -s tests
         language: system
         pass_filenames: false
         files: ^(scripts|tests|\.agents/skills/coding-guidelines-builder)/
