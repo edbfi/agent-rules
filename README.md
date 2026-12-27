@@ -81,13 +81,13 @@ unmodified (`scripts/legacy-rules.json`).
 
 ## Development
 
-Install `prek` and `uv` on your PATH, then run `prek run --all-files --hook-stage manual` for the
-same checks as CI. The Python hooks use uv-managed Python 3.15. Run them individually with
+Install `prek` 0.5.0 or later and `uv` on your PATH. Run `prek run --all-files --hook-stage manual`
+for the same checks as CI. The Python hooks use uv-managed Python 3.15. Run them individually with
 `prek run library-shape --all-files` to validate the manifest, rules and packs or
 `prek run agent-rules-tests --all-files` to run the sync and check tests.
 
 The weekly CI run also fails if any pack is past its refresh date. Run that check locally with
-`uv run --managed-python --no-project --python 3.15 python -I -B scripts/check-library.py --stale`.
+`uv run --isolated --managed-python --no-project --python 3.15 python -I -B scripts/check-library.py --stale`.
 
 ## License
 
