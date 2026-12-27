@@ -87,7 +87,7 @@ for the same checks as CI. The Python hooks use uv-managed Python 3.15. Run them
 `prek run agent-rules-tests --all-files` to run the sync and check tests.
 
 The weekly CI run also fails if any pack is past its refresh date. Run that check locally with
-`uv run --isolated --managed-python --no-project --python 3.15 python -I -B scripts/check-library.py --stale`.
+`env -u UV_PYTHON_PREFERENCE uv run --isolated --managed-python --no-project --python 3.15 python -I -B scripts/check-library.py --stale`.
 
 ## License
 
